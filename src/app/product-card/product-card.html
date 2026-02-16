@@ -1,0 +1,47 @@
+<div
+  class="bg-white rounded-xl shadow-sm hover:shadow-xl transition-all duration-300 p-4 w-64 text-center border hover:-translate-y-1"
+>
+  <div class="overflow-hidden rounded-lg mb-3">
+    <img
+      [src]="product.image"
+      alt="Product Image"
+      class="w-full h-40 object-cover transition-transform duration-300 hover:scale-105"
+    />
+  </div>
+
+  <h2 class="text-lg font-semibold text-gray-800 truncate">
+    {{ product.name }}
+  </h2>
+
+  <p class="text-xl font-bold text-blue-600 mt-1">
+    ₱{{ product.price }}
+  </p>
+
+  <span
+    class="inline-block mt-2 px-3 py-1 text-xs font-medium rounded-full"
+    [ngClass]="{
+      'bg-green-100 text-green-700': product.stock > 0,
+      'bg-red-100 text-red-700': product.stock <= 0
+    }"
+  >
+    {{ product.stock > 0 ? 'In Stock' : 'Out of Stock' }}
+  </span>
+
+  <p class="text-sm text-gray-500 mt-1">
+    Available: {{ product.stock }}
+  </p>
+
+  <button
+    class="mt-4 w-full py-2 rounded-lg font-medium transition-all duration-200"
+    [ngClass]="{
+      'bg-blue-600 hover:bg-blue-700 active:scale-95 text-white':
+        product.stock > 0,
+      'bg-gray-300 text-gray-500 cursor-not-allowed':
+        product.stock <= 0
+    }"
+    [disabled]="product.stock <= 0"
+    (click)="onAddToCart()"
+  >
+    🛒 Add to Cart
+  </button>
+</div>

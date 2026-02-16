@@ -1,0 +1,15 @@
+<div class="min-h-screen bg-blue-300 flex flex-col items-center p-6">
+  <h1 class="text-3xl font-bold mb-2">🛒 Mini Shop</h1>
+
+  <p class="text-lg mb-6">
+    Cart Count:
+    <span class="font-semibold text-blue-600">
+      {{ cartCount }}
+    </span>
+  </p>
+
+  <app-product-card
+    [product]="product"
+    (addToCart)="addToCart()"
+  ></app-product-card>
+</div>
